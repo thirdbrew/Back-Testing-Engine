@@ -1,12 +1,20 @@
 # Realistic Backtesting Engine
 
 > [!NOTE]
-> **Repository status.** What is published here is `engine.py` — the no-lookahead
-> simulation loop and the cost model. The notebook and the test suite import a
-> `backtester` package that is not in this repository yet, so neither runs from a
-> fresh clone, and the **Project layout** and **How to run** sections below describe
-> the full project rather than its current contents. The numbers reported here come
-> from the notebook's saved output.
+> **Repository status.** The `backtester` package is now published and the suite
+> runs from a fresh clone: `pip install -r requirements.txt && pytest -q` gives 32
+> passing tests. Every headline number below is reproduced by the code in this
+> repository from the bundled sample data, and pinned in `tests/test_reference.py`.
+>
+> **One published number was wrong.** The notebook's saved output reports a
+> walk-forward out-of-sample return of **+60.2%**; the correct figure is **+50.0%**.
+> The old number cannot be derived from the notebook's own per-fold returns, which
+> compound to +50.1% — the stitched curve was joining folds at different equity
+> levels and inventing return at the seams. Every per-fold number in that table
+> reproduces exactly; only the stitched total was affected. The correction makes
+> the strategy look *worse*, not better: walk-forward now underperforms
+> buy-and-hold over the same window rather than tying it. The notebook's saved
+> cells still show the old figure and have not been re-executed.
 
 Situation: Does a naive EMA(5/8) crossover survive realistic trading costs? (I made an algorithm which would check that for US currency)
 
@@ -48,7 +56,7 @@ Trades/win rate: 118/30.5%, 1 / —
 Annualized turnover: 46.6×, 0
 
 The mean daily return after costs has a t-stat of 0.38, we cannot reject that it is
-zero. Sweeping the EMA lengths over a 6×6 grid gives after cost Sharpes ranging from −0.48 to +0.71 that flip sign between neighboring settings: the classic fingerprint of noise, not signal. A walk-forward test that retunes the parameters out of sample always collapses to the slowest pair available (3, 89) and its OOS return (+60.2%) merely ties buy-and-hold over the same window (+58.3%). Even the one robust-looking result is a regime artifact, not an edge.
+zero. Sweeping the EMA lengths over a 6×6 grid gives after cost Sharpes ranging from −0.48 to +0.71 that flip sign between neighboring settings: the classic fingerprint of noise, not signal. A walk-forward test that retunes the parameters out of sample always collapses to the slowest pair available (3, 89), and its OOS return (+50.0%) *loses* to buy-and-hold over the same window (+58.3%). Even the one robust-looking result is a regime artifact, not an edge.
 
 ---
 
@@ -60,8 +68,8 @@ backtester/
   strategy.py    Strategy base class + EMACrossover (emits target fractions)
   engine.py      CostModel, run_backtest — the no-lookahead simulation loop
   metrics.py     Sharpe, max drawdown, turnover, PnL reconciliation
-  analysis.py    buy_and_hold, parameter_grid, walk_forward
-tests/           14 tests: lookahead, accounting, costs
+  analysis.py    buy_and_hold, compare_costs, parameter_grid, walk_forward
+tests/           32 tests: lookahead, accounting, costs, published-result regression
 notebooks/
   ema_backtest.ipynb   the end-to-end story, with equity curves before/after costs
 data/
@@ -75,6 +83,9 @@ pip install -r requirements.txt
 
 # the centerpiece: a test that fails if the engine can ever see the future
 pytest -q
+
+# just the lookahead suite
+pytest -q tests/test_lookahead.py
 
 # the full narrative with plots
 jupyter notebook notebooks/ema_backtest.ipynb
@@ -99,4 +110,4 @@ print(compute_metrics(gross)["total_return"], "->", compute_metrics(net)["total_
 
 ## Data caveat
 
-The bundled sample is daily AAPL OHLCV from the public `plotly/datasets` mirror, chosen so the notebook and tests run fully offline and reproducibly. It is split but not dividend-adjusted, which understates the true buy-and-hold return strengthening, not weakening, the conclusion that the active strategy underperforms.
+The bundled sample is daily AAPL OHLCV extracted from `all_stocks_5yr.csv` in the public [`plotly/datasets`](https://github.com/plotly/datasets) mirror, chosen so the notebook and tests run fully offline and reproducibly. It is split but not dividend-adjusted, which understates the true buy-and-hold return strengthening, not weakening, the conclusion that the active strategy underperforms.
