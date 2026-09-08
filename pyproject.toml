@@ -1,0 +1,11 @@
+# The tests import `backtester` from the repository root. Without this, a bare
+# `pytest` from a clone fails at collection with ModuleNotFoundError, because
+# pytest does not put the rootdir on sys.path — only `python -m pytest` does,
+# by inserting the working directory. Running it the second way locally is what
+# hid this; CI running it the first way is what found it.
+#
+# The README documents `pip install -r requirements.txt && pytest -q`. This is
+# what makes that exact command work.
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]
