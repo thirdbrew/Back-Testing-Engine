@@ -11,7 +11,7 @@
 > **One published number was wrong.** The notebook's saved output reports a
 > walk-forward out-of-sample return of **+60.2%**; the correct figure is **+50.0%**.
 > The old number cannot be derived from the notebook's own per-fold returns, which
-> compound to +50.1% — the stitched curve was joining folds at different equity
+> compound to +50.1%. The stitched curve was joining folds at different equity
 > levels and inventing return at the seams. Every per-fold number in that table
 > reproduces exactly; only the stitched total was affected. The correction makes
 > the strategy look *worse*, not better: walk-forward now underperforms
@@ -50,11 +50,11 @@ Results
 - Results are in sample on a single series unless the walk-forward section says otherwise. Treat every number as an illustration of method, not an estimate of edge.
 
 ## The honest conclusion
-(AAPL, 2013–2018, after costs), EMA(5/8) L/S, Buy & hold
+(AAPL, 2013, 2018, after costs), EMA(5/8) L/S, Buy & hold
 Total return:  +6.7%, +134.3%
 Sharpe: 0.17, 0.85
 Max drawdown: −43%, −32%
-Trades/win rate: 118/30.5%, 1 / — 
+Trades/win rate: 118/30.5%, 1 /, 
 Annualized turnover: 46.6×, 0
 
 The mean daily return after costs has a t-stat of 0.38, we cannot reject that it is
@@ -68,7 +68,7 @@ zero. Sweeping the EMA lengths over a 6×6 grid gives after cost Sharpes ranging
 backtester/
   data.py        load_csv / load_sample / load_yfinance / generate_gbm
   strategy.py    Strategy base class + EMACrossover (emits target fractions)
-  engine.py      CostModel, run_backtest — the no-lookahead simulation loop
+  engine.py      CostModel, run_backtest: the no-lookahead simulation loop
   metrics.py     Sharpe, max drawdown, turnover, PnL reconciliation
   analysis.py    buy_and_hold, compare_costs, parameter_grid, walk_forward
 tests/           32 tests: lookahead, accounting, costs, published-result regression
