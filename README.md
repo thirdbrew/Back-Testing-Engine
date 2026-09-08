@@ -1,5 +1,7 @@
 # Realistic Backtesting Engine
 
+[![tests](https://github.com/thirdbrew/Back-Testing-Engine/actions/workflows/tests.yml/badge.svg)](https://github.com/thirdbrew/Back-Testing-Engine/actions/workflows/tests.yml)
+
 > [!NOTE]
 > **Repository status.** The `backtester` package is now published and the suite
 > runs from a fresh clone: `pip install -r requirements.txt && pytest -q` gives 32
