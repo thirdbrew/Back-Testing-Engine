@@ -3,20 +3,11 @@
 [![tests](https://github.com/thirdbrew/Back-Testing-Engine/actions/workflows/tests.yml/badge.svg)](https://github.com/thirdbrew/Back-Testing-Engine/actions/workflows/tests.yml)
 
 > [!NOTE]
-> **Repository status.** The `backtester` package is now published and the suite
-> runs from a fresh clone: `pip install -r requirements.txt && pytest -q` gives 32
-> passing tests. Every headline number below is reproduced by the code in this
-> repository from the bundled sample data, and pinned in `tests/test_reference.py`.
->
-> **One published number was wrong.** The notebook's saved output reports a
-> walk-forward out-of-sample return of **+60.2%**; the correct figure is **+50.0%**.
-> The old number cannot be derived from the notebook's own per-fold returns, which
-> compound to +50.1%. The stitched curve was joining folds at different equity
-> levels and inventing return at the seams. Every per-fold number in that table
-> reproduces exactly; only the stitched total was affected. The correction makes
-> the strategy look *worse*, not better: walk-forward now underperforms
-> buy-and-hold over the same window rather than tying it. The notebook's saved
-> cells still show the old figure and have not been re-executed.
+> **Correction.** I originally published a walk-forward out-of-sample return of
+> +60.2%. That was wrong: the stitched curve joined folds at different equity
+> levels and invented return at the seams. The correct figure is +50.0%, which
+> makes the strategy look *worse*, not better. The notebook has been re-run and
+> now shows the corrected number.
 
 Situation: Does a naive EMA(5/8) crossover survive realistic trading costs? (I made an algorithm which would check that for US currency)
 
