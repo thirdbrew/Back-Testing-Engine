@@ -2,16 +2,16 @@
 
 [![tests](https://github.com/thirdbrew/Back-Testing-Engine/actions/workflows/tests.yml/badge.svg)](https://github.com/thirdbrew/Back-Testing-Engine/actions/workflows/tests.yml)
 
+**Question:** Does a naive EMA(5/8) crossover survive realistic trading costs? I built this backtester to find out, and ran it on five years of daily AAPL stock prices.
+
+**Short answer:** No. After costs it returns +6.7% over five years while buying and holding returns +134%, with a worse drawdown, and its mean daily return is statistically indistinguishable from zero. The repository is the evidence.
+
 > [!NOTE]
 > **Correction.** I originally published a walk-forward out-of-sample return of
 > +60.2%. That was wrong: the stitched curve joined folds at different equity
 > levels and invented return at the seams. The correct figure is +50.0%, which
 > makes the strategy look *worse*, not better. The notebook has been re-run and
 > now shows the corrected number.
-
-**Question:** Does a naive EMA(5/8) crossover survive realistic trading costs? I built this backtester to find out, and ran it on five years of daily AAPL stock prices.
-
-**Short answer:** No. After costs it returns +6.7% over five years while buying and holding returns +134%, with a worse drawdown, and its mean daily return is statistically indistinguishable from zero. The repository is the evidence.
 
 The goal here is not a profitable strategy. The goal is a backtester that I can trust to tell the truth, and a worked example of it delivering bad news cleanly.
 
